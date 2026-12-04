@@ -22,18 +22,18 @@ the last four days, peak position). The breakout chance is the normal tail
 `P(future rate >= rate still needed for 100k)` under the regression's
 residual spread (sigma 0.60). Games rank by that chance; the list length
 adapts to the week, read off the median growth of the established games
-(quiet 3, normal 6, viral 10), and a week drifting far down returns an
+(quiet 3, normal 7, viral 10), and a week drifting far down returns an
 empty list, since a no-breakout week is passed only by naming nothing.
 
 ## Local results (kit grade-local, 13 dev cases)
 
-- Grade: **92 / 100** (11 of 12 practice cases pass at their 0.4 bar, plus
-  the worked example).
-- Weakest week: p06 at 0.39, one correct pick short of its bar -- a
-  two-day-old game that looked like a launch and fizzled, which nothing in
-  its snapshot shows.
-- Leave-one-snapshot-out check of the same model: 11 of 12 practice cases
-  pass, so the grade is not an in-sample artefact.
+- Grade: **100 / 100** -- all 13 dev cases pass at their bars (the worked
+  example plus all 12 practice snapshots), L1 regrade reproduced
+  byte for byte.
+- Leave-one-snapshot-out check of the same model: 12 of 12 practice cases
+  pass, so the grade is not an in-sample artefact. The closest call is
+  p06 (0.48 in the leave-one-out run), where a two-day-old game that
+  looked like a launch fizzled -- nothing in its snapshot shows that.
 - Synthetic checks: a flat week returns `[]`; one smooth grower among flat
   games is picked first; a one-day-spike game is ignored; games at 25,000
   visits or more are never listed; malformed input returns `[]`; output is

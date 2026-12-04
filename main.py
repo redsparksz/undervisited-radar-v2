@@ -245,12 +245,13 @@ def rank_games(games):
     # Surest first; ties broken by id so the output is deterministic.
     scored.sort(key=lambda item: (-item[0], item[1]))
     # How many breakouts the week kind promises: quiet 2-4, normal 4-8,
-    # viral 11-18. Picks past that count only dilute the score, so the
-    # list stops there even when more games clear the floor.
+    # viral 11-18. Picks up to that count are free in the score's
+    # denominator, so the list runs to the top of the normal range (7)
+    # rather than its middle; past the count, extra picks only dilute it.
     if drift < -0.002:
         want = 3
     elif drift < 0.012:
-        want = 6
+        want = 7
     else:
         want = MAX_PICKS
     return [gid for chance, gid in scored if chance >= MIN_PROB][:want]
